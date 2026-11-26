@@ -5,3 +5,286 @@
 \newpage
 \section{Homotopy groups (\(\pi_n\))}
 
+Let us denote \(I = [0,1]\).
+\begin{definition}
+	For a base space \(X,x_0\) and an integer \(n \geq 0\), define the \(n\)-th homotopy groups \(\pi_n(X,x_0)\) as 
+	\[\pi_n(X,x_0) \coloneq \{f: I^n \to X \mid f(\partial I^n) = x_0\}/\sim\]
+	where \(f \sim g\) if \(f\) is homotopic to \(g\) through the maps taking the boundary \(\partial I^n\) to \(x_0\).
+	Notice that 
+	\[\pi_n(X,x_0) = \{f:(\sphere{n},p) \to (X,x_0)\}/(\text{is based homotopic}),\]
+	where \(p \in \sphere{n}\), and \((\sphere{n},p)\) is a based space.
+\end{definition}
+The \(0\)-th homotopy, \(\pi_0(X,x_0)\) is the parth components of \(X\), \(\pi_1(X,x_0)\) is the fundamental group (not necessarily abelian) of \(X\).
+
+We construct a space 
+\[(I^n \sqcup I^n)/\sim,\]
+where \((t_1, \dots, t_{n-1}, 1) \sim (t_1, \dots, t_{n-1}, 0)\) for all \(t_i \in I\).
+There is a invertible map \((I^n \sqcup I^n)/\sim \to I^n\) given as 
+\[(t_1, \dots, t_n) \mapsto \begin{cases}
+	(t_1, t_2, \dots, t_{n-1}, \frac{t_n}{2}), & (t_1, \dots, t_n) \in \text{first comopnet } I^n\\
+	(t_1, t_2, \dots, t_{n-1}, \frac{t_n+1}{2}), & (t_1, \dots, t_n) \in \text{second comopnet } I^n.
+\end{cases}\]
+Let us denote the inverse of the above map as, \(\iota : I^n \to (I^n \sqcup I^n)/\sim\).
+Given two elements of \(\pi_n(X,x_0)\) represented by \(f: I^n \to X\) and \(g: I^n \to X\), we define 
+\[[f]\cdot[g] \coloneq [f \ast g]\]
+where \(f \ast g : I^n \to X\)
+is the composition 
+\[I^n \xrightarrow{\iota} ((I^n \sqcup I^n)/\sim) \xrightarrow{k} X,\]
+where \(k : ((I^n \sqcup I^n)/\sim) \to X\) is the map induced by \(f\) and \(g\).
+
+\begin{exercise}
+	With this operation \(\pi_n(X,x_0)\) is a group.
+	For \(n\geq 2\), the group operation is abelian.
+\end{exercise}
+\begin{proof}
+	We have to check, \(\pi_n(X,x_0)\) with operation \(\ast\) satisfy identity property, inverse property and the associative property.
+	
+	Consider the homotopy \(\alpha_t: I \to I\) is 
+	\[\alpha_t(s) = \begin{cases}
+		\frac{2s}{1 + t} & 2s \leq 1+t\\
+		1 & \text{else}.
+	\end{cases}\] 
+	\begin{figure}
+		\begin{tikzpicture}[scale=2]
+			\draw[->, thick] (0,0)--(0,2) node[anchor=north east]{\(\alpha_t(s)\)};
+			\draw[->, thick] (0,0)--(2,0) node[anchor=north west]{s};
+			\draw (0,0)--(0.9,1.5)--(1.5,1.5);
+			\draw[dashed] (1.5,1.5)--(1.5,0);
+			\draw[dashed] (0,1.5)--(0.9,1.5)--(0.9,0);
+			\filldraw (0,1.5) node[left] {1};
+			\filldraw (0.9,0) node[below] {\(\frac{1+t}{2}\)};
+			\filldraw (1.5,0) node[below] {1};
+		\end{tikzpicture}
+		\caption{\(\alpha_t: I \to I\)}
+	\end{figure}
+	
+	This give us a homotopy \(h_t: I^n \to I^n\) defined as
+	\[h_t(x_1,\dots, x_{n-1}, x_n) = (x_1,\dots, x_{n-1}, \alpha_t(x_n)).\]
+	
+	Let \(e: I^n \to X\) be the constant map mapping to the base point \(x_0\).
+	Then the equivalence class \([e]\) is in \(\pi_n(X,x_0)\).
+	For \( [f] \in \pi_n(X,x_0)\), there is a homotopy \((f \ast e) \circ h_t : I_n \to X\) from \(f\ast e\) to \(f\) with \((f \ast e) \circ h_t(\partial I^n) = \{x_0\}\) for all \(t \in I\).
+	This shows that 
+	\[[f]\cdot [e] = [f].\]
+	Simmilarty, with a slite modification in \(\alpha_t\) we can show that 
+	\[[e] \cdot [f] = [f].\]
+	Just redefine its value at \(s \in I\) to be \(\alpha_t(1-s)\).
+	Every thing else remain same.
+	This proves that \([e]\) is the identity element.
+	
+	For \([f] \in \pi_n(X,x_0)\) define \(\overline{f} : I^n \to X\) as
+	\[\overline{f}(x_1, \dots, x_{n-1}, x_n) = (x_1, \dots, x_{n-1}, 1-x_n).\]
+	Consider the homotopy \(\beta_t: I \to I\)
+	\[\beta_t(s) = \begin{cases}
+		2ts & 2s \leq 1\\
+		2t(1-s) & \text{else}.
+	\end{cases}\]
+	\begin{figure}
+		\begin{tikzpicture}[scale=2]
+			\draw[->, thick] (0,0)--(0,2) node[anchor=north east]{\(\beta_t(s)\)};
+			\draw[->, thick] (0,0)--(2,0) node[anchor=north west]{s};
+			\draw (0,0)--(0.8,1.2)--(1.6,0);
+			\draw[dashed] (0,1.2)--(0.8,1.2);
+			\draw[dashed] (0,1.6)--(0.8,1.6)--(0.8,0);
+			\filldraw (0,1.6) node[left] {1};
+			\filldraw (0,1.2) node[left] {t};
+			\filldraw (0.8,0) node[below] {\(\frac{1}{2}\)};
+			\filldraw (1.6,0) node[below] {1};
+		\end{tikzpicture}
+		\caption{\(\beta_t: I \to I\)}
+	\end{figure}
+	This gives us a homotopy \(\gamma_t: I^n \to I^n\) defined as
+	\[\gamma_t(x_1,\dots, x_{n-1}, x_n) = (x_1,\dots, x_{n-1}, \beta_t(x_n)).\]
+	Now we get a homotopy 
+	\[(f \ast \overline{f}) \circ \gamma_t :  I_n \to X\]
+	from \(f\ast \overline{f}\) to \(e\) with \((f \ast \overline{f}) \circ h_t(\partial I^n) = \{x_0\}\) for all \(t \in I\).
+	This proves \([f]\cdot [\overline{f}] = [e]\), and simmilarly we can prove \([\overline{f}] \cdot [f] = [e]\).
+	
+	Consider the homotopy \(\theta_t: I \to I\) 
+	\[\theta_t(s) = \begin{cases}
+		4s/(t+1) & 0 \leq s \leq (t+1)/4\\
+		4s - 1 - t & (t+1)/4 \leq s \leq (t+2)/4\\
+		(4s-2-t)/(2-t) & (t+2)/4\leq s \leq 1. 
+	\end{cases}\]
+	\begin{figure}
+		\begin{tikzpicture}[scale=2]
+			\draw[->, thick] (0,0)--(0,2.5) node[anchor=north east]{\(\theta_t(s)\)};
+			\draw[->, thick] (0,0)--(2.5,0) node[anchor=north west]{s};
+			\draw (0,0)--(0.7,2);
+			\draw (0.7,0)--(1.4,2);
+			\draw (1.4,0) --(2,2);
+			\draw[dashed] (0.7,2)--(0.7,0);
+			\draw[dashed] (1.4,2)--(1.4,0);
+			\draw[dashed] (0,2)--(2,2)--(2,0);
+			\filldraw (0,2) node[left] {1};
+			\filldraw (0.7,0) node[below] {\(\frac{t+1}{4}\)};
+			\filldraw (1.4,0) node[below] {\(\frac{t+2}{4}\)};
+			\filldraw (2,0) node[below] {1};
+		\end{tikzpicture}
+		\caption{\(\theta_t: I \to I\)}
+	\end{figure}
+	This gives us a homotopy \(\Gamma_t: I^n \to I^n\) defined as
+	\[\Gamma_t(x_1,\dots, x_{n-1}, x_n) = (x_1,\dots, x_{n-1}, \theta_t(x_n)).\]
+	For \([f], [g], [k] \in \pi_n(X,x_0)\) we get a homotopy 
+	\[((f \ast g) \ast k) \circ \theta_t :  I_n \to X\]
+	from \((f \ast g) \ast k\) to \(f \ast (g \ast k)\) with \(((f \ast g) \ast k) \circ \theta_t(\partial I^n) = \{x_0\}\) for all \(t \in I\).
+	This proves the associativity.
+	
+	Let \(n \geq 2\) and \([f], [g] \in \pi_n(X,x_0)\).
+	\textbf{[COMPLETE it!]}
+\end{proof}
+
+\begin{proposition}
+	If \(X\) is path connected then, \(\pi_n(X, x_0) \cong \pi_n(X, x_1)\) for all \(x_0, x_1 \in X\).
+\end{proposition}
+So if \(X\) is path connected, we just write \(\pi_n(X)\).
+
+\begin{exercise}
+	Prove the following:
+	\begin{enumerate}
+		\item For two based space \(X,Y\) we have 
+		\[\pi_n(X \times Y) \cong \pi_n(X) \times \pi_n(Y).\]
+		\item \(\pi_n(\sphere{1}) = 0\) for all \(n > 1\).\ ( Hint: Use the universal covering of  \(\sphere{1}\).)
+		\item A continuous map \[f: (X,x_0) \to (Y,y_0)\] induces a group homomorphism
+		\[f_\ast: \pi_n(X,x_0) \to \pi_n(Y,y_0),\]
+		given as 
+		\[f_\ast([\alpha]) = [f \circ \alpha].\]
+	\end{enumerate}
+\end{exercise}
+
+\begin{definition}
+	For a based space \((X,x_0)\), let \(\gamma:I \to X\) with \(\gamma(0) = \gamma(1) = x_0\), and \(f: \mathbb D^n \to X\) with \(f(\partial\mathbb D^n) = \{x_0\}\).
+	We get a map \(\gamma \ast f : \mathbb D^n \to X\)
+	\[(\gamma \ast f)(rv) = \begin{cases}
+		f(2rv) & r \leq 1/2\\
+		\gamma(2r-1) & 1/2\leq r \leq 1,
+	\end{cases}\] 
+	for \(v \in \partial \mathbb{D}^n\) and \(0\leq r \leq 1\).
+	This gives us a action (exercise)
+	\begin{align*}
+		\pi_1(X,x_0) \times \pi_n(X,x_0) &\to \pi_n(X,x_0)\\
+		([\gamma], [f]) &\mapsto [\gamma \ast f].
+	\end{align*}
+\end{definition}
+
+\begin{definition}
+	For \(A \subseteq X\), we have ralative homotopy groups 
+	\[\pi_n(X,A,x_0) \coloneq \{f: I^n \to X : f(\partial I^n) \subseteq A, f(\overline{\partial I^n\backslash (I^{n-1} \times \{1\})}) = \{x_0\}\}/\sim\]
+	where \(\sim\) is the homotopic thru such maps in the set.
+\end{definition}
+
+\begin{proposition}
+	There is a long exact sequence of relative homotopy groups
+	\[\dots \to \pi_n(A,x_0) \xrightarrow{i_\ast} \pi_n(X,x_0) \xrightarrow{j} \pi_n(X,A,x_0) \xrightarrow{\partial} \pi_{n-1}(A,x_0)  \to \dots\]
+\end{proposition}
+\begin{proof}
+	Let us atleast describe the maps in the above sequence.
+	The map \(i_\ast\) is the map induced by the inclusion \(i:A \hookrightarrow X\) on the homotopy group.
+	If \([f] \in \pi_n(X,x_0)\), then \(f\) represent an element in \(\pi_n(X,A,x_0)\), and this gives us the map \(j:\pi_n(X,x_0) \to \pi_n(X,A,x_0)\).
+	For \([f] \in \pi_n(X,A,x_0)\), the restriction \(f|_{I^{n-1} \times \{1\}} : I^{n-1} \to X\) represent an elemet in \(\pi_n(A,x_0)\), and this gives us the map 
+	\(\partial: \pi_n(X,A,x_0) \to \pi_{n-1}(A,x_0)\).
+	For the complete proof refer to \cite[\S 4.1]{Hatcher2002}, or try it on your own.
+	Proof is not hard.
+\end{proof}
+
+\begin{definition}[Homotopy Lifting property]
+	A map $p: E \to B$ satisfy the homotopy lifting property for $X$, if for every homotopy 
+	\[h: X \times I \to B\]
+	and a map 
+	\[\tilde{h}_0: X \to E\]
+	lifting $h_0 = h\mid_{X \times 0}$, i.e., $h_0 = p \circ \tilde{h}_0$
+	there is a homotopy 
+	\[\tilde{h} : X \times I \to E,\]
+	lifting $h$, i.e., $h = p \circ \tilde{h}$, with $\tilde{h}_0 = \tilde{h}_{X \times 0}$.
+	The following diagram commutes:
+	\[\begin{tikzcd}
+		X \times 0\ar[r, "\tilde{h}_0"]\ar[d, "\text{incl}"', hookrightarrow] & E \ar[d, "p"] \\
+		X \times I \ar[r, "h"']\ar[ru, "\exists \tilde{h}", dashed]& B
+	\end{tikzcd}.\]
+	A map \(p: E \to B\) is called a fibration if it satify the homotopy lifting property for all space.
+\end{definition}
+If a map \(p: E \to B\) is a fibration then we denote it as \(p: E \fib B\).
+For example, any projection \(F \times B \fib B\) is a fibration. with fiber \(F\).
+Any covering map \(E \fib B\) is a fibration, having discrete fibers.
+Any localy trivial fiber bundle, e.g. vector bundle, is a fibration.
+
+\begin{proposition}
+	If \(p: E \fib B\) be a fibrartion and \(B\) is path connected, then the homotopy type of the fiber \(F \coloneq p^{-1}(b)\) is indepadent of \(b\). 
+	By \(F \to E \fib B\) we mean \(F\) is the fiber of \( E \fib B\).
+\end{proposition}
+
+Given a based space \((X,x_0)\), let us define the \emph{path space} 
+\[\mathcal P(X,x_0) \coloneq \{\gamma: I \to X \mid \gamma(0) = x_0\}.\]
+The path space is contractible.
+
+\begin{exercise}
+	The map \(p_1: \mathcal P(X,x_0) \fib X\) given as \(p_1(\gamma) = \gamma(1)\) is a fibration. 
+\end{exercise}
+The fiber of \(p_1: \mathcal P(X,x_0) \fib X\) is the \emph{based loop space} 
+\[\Omega(X,x_0) \coloneq \{\gamma: I \to X \mid \gamma(0) = \gamma(1) = x_0\}.\]
+
+\begin{exercise}
+	Using Serre long exact sequnce prove the follolwing isomophism of groups:
+	\[\pi_n(\Omega(X,x_0)) \cong \pi_{n+1}(X,x_0).\]
+\end{exercise}
+
+Given a map of based space \(f: (X,x_0) \to (Y, y_0)\) we can replace \(f\) with a fibration with a different domain but homotopy equivalt to \(X\).
+
+Define the space
+\[\tilde X \coloneq \{(x,\gamma) \mid x \in X, \gamma:I \to Y, \gamma(0) = f(x)\}.\]
+There is a homotopic equivalence \(X \xrightarrow{\sim} \tilde X \) given by (\(x \mapsto (x, \mathrm{const}_{x})\)), and we also have a map \(\tilde f: \tilde X \twoheadrightarrow Y\) given by \(((x,\gamma) \mapsto \gamma(1))\) such that their composition is homotopic equivalent to \(f: (X,x_0) \to (Y, y_0)\).
+The map \(\tilde f: \tilde X \twoheadrightarrow Y\) given by \(((x,\gamma) \mapsto \gamma(1))\) is a fibration, and the fiber of this map is called the homotopy fiber of \(f\), and denoted as \(\mathrm{hofib}(f)\).
+
+\[\begin{tikzcd}
+	X \arrow[rr, "f"] \arrow[rd, "\sim",] &                                 & Y \\
+	& \tilde X \arrow[ru, "\tilde f"', two heads] &  
+\end{tikzcd}\]
+Notice that for the map \( \{y_0\} \hookrightarrow Y\), the space \(\tilde{\{y_0\}} = \mathcal P(Y,y_0)\). 
+
+\begin{theorem}
+	If \(F \xrightarrow{i} E \stackrel{p}{\fib} B\) is a fibration with \(p(e_0) = b_0\), then there is a long exact sequence of homotopy groups 
+	\[\cdots \to \pi_n(F, e_0) \xrightarrow{i_\ast} \pi_n(E, e_0) \xrightarrow{p_\ast} \pi_n(B,b_0) \xrightarrow{\partial} \pi_{n-1}(F, e_0) \to \cdots\]
+\end{theorem}
+\begin{proof}
+	
+\end{proof}
+
+In the homotopy category of based spaces, any map can be replaced by either a fibration or a cofibration without losing information about its homotopy type. 
+This is a desirable feature, reflecting the remarkable flexibility of homotopy theory.
+However, as is often the case, such a flexibility comes with a trade-off. 
+Despite its conceptual adaptability, the computation of homotopy groups remains notoriously difficult. 
+The problem is so challenging that, even today, a complete description of the homotopy groups of a seemingly simple family of spaces, namely spheres, is still unknown.
+For example, the \(k\)th homology groups of a sphere are trivial if \(k\) is higer than the dimension of the sphere.
+One might expect that the homotopy groups might follow the same trend, but it is not the case.
+The following theorem provides a striking counterexample to this intuition.
+
+\begin{definition}[Hopf Fibration]
+	For \(n \geq 1\), the odd dimensional sphere \(\sphere{2n+1}\) can be thought of as subspace of \(\mathbb C^{n+1}\), consisit of all the points having unit \(\ell_2\) norm.
+	Consider the map 
+	\begin{align*}
+		\sphere{2n+1} &\fib \cproj{n}\\
+		(z_1, \dots, z_n) &\mapsto [z_1:\dots : z_n]
+	\end{align*}
+	where \([z_1:\dots : z_n]\) is the complex line passing through the point \((z_1, \dots, z_n)\) and the origin.
+	The above map is a fibration, with fiber \(\sphere{1} \subset \mathbb C\).
+	This allows us to calculate the homotopy groups of \(\cproj{n}\).
+	And they are \(\pi_2(\cproj{n}) = \mathbb Z\), and \(\pi_k(\cproj{n}) \cong \pi_k(\sphere{2n+1})\) for \(k>2\).
+	In perticular, 
+	\[\pi_3(\sphere{2}) \cong \pi_3(\cproj{1}) \cong \pi_3(\sphere{3}) \cong \mathbb Z.\] 
+\end{definition}
+
+\begin{theorem}[Cellular Approimation]
+	A map \(f: X \to Y\) between CW-complexes is homotopic to a cellular map.
+\end{theorem}
+
+\begin{corollary}
+	The fundamantal groups \(\pi_k(\mathbb S^n) = 0\) for all \(k <n\). 
+\end{corollary}
+
+
+
+
+
+
+
+
